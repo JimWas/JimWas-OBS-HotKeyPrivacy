@@ -14,10 +14,13 @@
    - On unload, it unregisters the save callback and hotkey cleanly.
 
 2. **Targeted Source IDs**
-   When triggered, the plugin checks each scene item's source ID against macOS capture sources:
+   When triggered, the plugin checks each scene item's source ID against macOS screen and video capture sources:
    - `screen_capture` — macOS ScreenCaptureKit source (`macOS Screen Capture`)
    - `display_capture` — Legacy Display Capture
    - `window_capture` — Legacy Window Capture
+   - `macos-avcapture` / `macos-avcapture-fast` — macOS Video Capture Device (AVCapture)
+   - `av_capture_input` / `av_capture_input_v2` — Legacy macOS Video Capture Device
+   - `coreaudio_input_capture` — macOS Microphones (Mic/Aux & Audio Input Capture, muted/unmuted via `obs_source_set_muted`)
 
 3. **All-Scenes Visibility Toggle**
    - Pressing the hotkey flips the internal `privacy_enabled` boolean.

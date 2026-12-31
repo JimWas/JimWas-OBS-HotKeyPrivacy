@@ -1,6 +1,6 @@
 # JimWas OBS HotKey Privacy
 
-A lightweight macOS OBS Studio C plugin that registers a global hotkey to toggle visibility of all macOS screen capture sources (`screen_capture`, `display_capture`, and `window_capture`) across every scene.
+A lightweight macOS OBS Studio C plugin that registers a global hotkey to toggle visibility of all macOS screen capture (`screen_capture`, `display_capture`, `window_capture`) and webcam / video capture device (`macos-avcapture`, `macos-avcapture-fast`, `av_capture_input`, `av_capture_input_v2`) sources across every scene, and mute/unmute all microphones (`coreaudio_input_capture`, including Mic/Aux).
 
 ## Project Structure
 

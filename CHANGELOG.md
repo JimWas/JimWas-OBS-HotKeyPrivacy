@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-30
+
+### Added
+- Support for hiding/showing macOS Video Capture Device (webcam) sources (`macos-avcapture`, `macos-avcapture-fast`, `av_capture_input`, `av_capture_input_v2`) alongside screen capture sources when the privacy hotkey is toggled.
+- Support for muting/unmuting all macOS microphones (Mic/Aux and Audio Input Capture, `coreaudio_input_capture`) via `obs_enum_sources` and `obs_source_set_muted`.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

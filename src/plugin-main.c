@@ -9,14 +9,18 @@ OBS_MODULE_USE_DEFAULT_LOCALE("jimwas-hotkey-privacy", "en-US")
 static obs_hotkey_id privacy_hotkey_id = OBS_INVALID_HOTKEY_ID;
 static bool privacy_enabled = false;
 
-static bool is_macos_capture_source(const char *id)
+static bool is_privacy_target_source(const char *id)
 {
     if (!id)
         return false;
 
     return strcmp(id, "screen_capture") == 0 ||
            strcmp(id, "display_capture") == 0 ||
-           strcmp(id, "window_capture") == 0;
+           strcmp(id, "window_capture") == 0 ||
+           strcmp(id, "macos-avcapture") == 0 ||
+           strcmp(id, "macos-avcapture-fast") == 0 ||
+           strcmp(id, "av_capture_input") == 0 ||
+           strcmp(id, "av_capture_input_v2") == 0;
 }
 
 static bool set_capture_visibility_cb(obs_scene_t *scene,
@@ -31,8 +35,28 @@ static bool set_capture_visibility_cb(obs_scene_t *scene,
         return true;
 
     const char *id = obs_source_get_id(source);
-    if (is_macos_capture_source(id)) {
+    if (is_privacy_target_source(id)) {
         obs_sceneitem_set_visible(item, !hide);
+    }
+
+    return true;
+}
+
+static bool is_audio_input_source(const char *id)
+{
+    if (!id)
+        return false;
+
+    return strcmp(id, "coreaudio_input_capture") == 0;
+}
+
+static bool mute_audio_input_cb(void *param, obs_source_t *source)
+{
+    bool mute = *(const bool *)param;
+    const char *id = obs_source_get_id(source);
+
+    if (is_audio_input_source(id)) {
+        obs_source_set_muted(source, mute);
     }
 
     return true;
@@ -52,6 +76,9 @@ static void apply_privacy_to_all_scenes(bool hide)
     }
 
     obs_frontend_source_list_free(&scenes);
+
+    /* Also mute/unmute all macOS microphones (Mic/Aux & Audio Input Capture). */
+    obs_enum_sources(mute_audio_input_cb, &hide);
 }
 
 static void on_privacy_hotkey(void *data,
